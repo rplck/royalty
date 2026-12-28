@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>Пульс — доход артиста</title>
+<style>
+*{box-sizing:border-box}
+:root{--violet:#c3a6ff;--green:#22df7c;--yellow:#ffda35;--muted:#a9a7b5;--line:#36353e;color-scheme:dark}
+body{margin:0;background:radial-gradient(ellipse at 75% 0%,#282039,transparent 55%),#101014;color:#f8f7fd;min-height:100vh;font:16px/1.5 Inter,"Segoe UI",Arial,sans-serif}
+main{width:min(1100px,91%);margin:auto;padding:28px 0}
+header,.row,.logo,.tabs,.platform,footer,button{display:flex;align-items:center;gap:10px}
+header,.row,footer{justify-content:space-between}
+header{padding-bottom:22px;border-bottom:1px solid #ffffff16}
+.logo{font-size:28px;font-weight:800;letter-spacing:-1.5px}
+.logo svg{width:37px;color:var(--violet)}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer;border:0;border-radius:13px;background:#26252d;padding:11px 15px;transition:.2s;justify-content:center}
+button:hover{filter:brightness(1.19)}button:active{transform:scale(.97)}
+select{font-size:14px;border:1px solid var(--line)}
+input:focus,button:focus-visible,select:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.intro{margin:46px 0 34px}
+h1{font-size:clamp(39px,5.5vw,68px);line-height:1.04;letter-spacing:-.06em;margin:0;font-weight:700}
+h1 span{color:var(--violet)}p{color:var(--muted);margin:10px 0 0}
+.wave{width:29%;height:80px;color:var(--violet)}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:22px}
+.card{background:#1b1b20;border:1px solid #ffffff15;border-radius:27px;padding:28px;min-width:0}
+.controls,.summary{display:flex;flex-direction:column;justify-content:space-between;gap:25px}
+.tabs{background:#101014;border-radius:17px;padding:5px;gap:4px}
+.tabs button{flex:1;background:transparent;color:var(--muted);font-weight:600;font-size:15px;padding:14px 5px}
+.tabs .active{background:var(--violet);color:#1e1431;box-shadow:0 3px 20px #ac7cff20}
+h2{font-size:19px;letter-spacing:-.5px;margin:0}
+small,.small,footer{color:var(--muted);font-size:14px}
+.small{background:none;padding:6px}
+.platform{font-size:18px;font-weight:600;letter-spacing:-.4px}
+.platform svg{width:30px;height:30px;flex:none}
+input{background:#111115;border:1px solid #3a3942;border-radius:12px;padding:11px 13px;font-variant-numeric:tabular-nums}
+input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}
+.amount{width:45%;text-align:right;font-size:21px;font-weight:600}
+input[type=range]{appearance:none;display:block;width:100%;height:24px;padding:0;border:0;margin:13px 0 0;cursor:pointer;background:linear-gradient(to right,var(--c) var(--x),#414048 var(--x)) center/100% 5px no-repeat}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:17px;height:17px;background:var(--c);border-radius:50%;box-shadow:0 0 0 4px #1b1b20,0 0 17px var(--c)}
+input[type=range]::-moz-range-thumb{background:var(--c);border:3px solid #1b1b20;width:17px;height:17px}
+.step{display:flex;align-items:center;background:#25242b;border-radius:13px;border:1px solid var(--line)}
+.step input{width:50px;border:0;background:none;padding:5px;text-align:center;font-weight:600}
+.step button{background:none;font-size:22px;padding:8px 13px}
+.settings{background:none;width:100%;padding:20px 0 0;border-radius:0;border-top:1px solid var(--line);font-size:15px}
+.settings span{margin-left:auto;color:var(--violet)}
+.summary{padding:0;overflow:hidden}
+.hero{background:radial-gradient(ellipse at 0% 110%,#ffb0bd,transparent 60%),linear-gradient(125deg,#e4cdff,#b9a8ff 55%,#8963e7);position:relative;overflow:hidden;isolation:isolate;border-radius:26px;color:#1c132d;padding:29px;flex:1;min-height:260px;display:flex;flex-direction:column;justify-content:center}
+.disc{position:absolute;width:61%;aspect-ratio:1;top:50%;right:-29%;transform:translateY(-50%);border-radius:50%;border:3px solid #1e1b28;z-index:-1;background:repeating-radial-gradient(#0000 0 1px,#14131acc 1.5px 2px,#ffffff18 2.5px 3px),conic-gradient(from 25deg,#100f17,#686470,#14121a 18%,#050406,#282232 36%,#100f16,#67636f 58%,#17151f 67%,#050507 80%,#373041,#100f17);box-shadow:-13px 20px 35px #49306655,inset 0 0 0 7px #141318}
+.disc:before,.disc:after{content:"";position:absolute;inset:32%;border-radius:50%;background:repeating-conic-gradient(#d1baff 0 12deg,#a384fa 12deg 24deg);box-shadow:0 0 0 9px #111018}
+.disc:after{inset:48%;background:#15121c;box-shadow:0 0 0 5px #dbc6ff}
+.disc{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+.spark{position:absolute;right:26%;top:8%;color:white;font-size:49px;line-height:1}
+.period{font-size:17px;font-weight:600}
+#month{font-size:clamp(32px,4.6vw,61px);line-height:1.2;font-weight:750;letter-spacing:-.06em;margin:8px 0 24px;width:69%;white-space:nowrap}
+.quarter{padding-top:16px;width:68%;border-top:1px solid #21163438;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px;font-size:15px}
+.quarter b{font-size:21px;letter-spacing:-.6px}
+.detail{display:grid;gap:18px;padding:0 28px 28px}
+.detail .platform{font-size:16px;font-weight:500;gap:8px}
+.detail svg{width:23px;height:23px}
+.detail .row{flex-wrap:wrap}
+.detail strong{font-size:17px;text-align:right}
+.bar{display:flex;gap:4px;height:9px}
+.bar i{border-radius:8px;transition:flex-grow .35s}
+.bar i:first-child{background:var(--green)}.bar i:last-child{background:var(--yellow)}
+footer{margin-top:22px;flex-wrap:wrap;font-size:13px}
+footer button{padding:5px 0;background:none;color:var(--violet)}
+dialog{color:white;background:#1d1c23;border:1px solid #414048;border-radius:24px;padding:25px;width:min(92%,480px);max-height:88dvh}
+dialog::backdrop{background:#050409b8;backdrop-filter:blur(7px)}
+dialog p{font-size:14px;margin-bottom:16px}
+dialog label{font-size:15px;margin-top:12px}
+dialog input{width:36%;flex:none}
+dialog .close{font-size:23px;padding:4px 12px}
+.primary{background:var(--violet);color:#201331;width:100%;font-weight:600;margin-top:22px}
+a{color:var(--violet)}[hidden]{display:none!important}
+#eligible{width:20px;height:20px;accent-color:var(--violet)}
+#tip{font-size:13px}details{margin-top:15px}summary{cursor:pointer;color:var(--violet)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}main{max-width:600px}.wave{display:none}.intro{margin:30px 0 24px}#month{font-size:clamp(34px,10vw,59px)}}
+@media(max-width:560px){main{padding-top:16px}.logo{font-size:23px;gap:5px}.logo svg{width:30px}header{padding-bottom:16px}select{font-size:12px;padding:9px 6px}header .row{gap:5px}.intro p{font-size:14px}.controls{padding:18px;gap:19px}.card{border-radius:22px}.tabs button{font-size:13px}h2{font-size:16px}.platform{font-size:15px;gap:6px}.platform svg{width:24px;height:24px}.amount{font-size:17px;padding:9px 7px;width:43%}.settings,small,.small{font-size:13px}.step input{width:43px}.step button{padding:6px 10px}.hero{padding:20px;min-height:215px;border-radius:21px}.detail{padding:0 18px 22px;gap:15px}.detail .platform,.detail strong{font-size:14px}.quarter{font-size:14px}.quarter b{font-size:17px}.spark{font-size:34px}.summary,.grid{gap:16px}footer{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.chips{display:flex;gap:6px}.chips button{flex:1;flex-direction:column;gap:0;font-size:13px;padding:9px 4px}.chips b{font-size:18px}.chips [aria-pressed=true]{background:var(--violet);color:#1e1431}
+#range{font-size:14px;font-weight:600;width:69%;margin:-14px 0 20px}.goal{margin-top:22px;display:grid;gap:12px}.goal .row{justify-content:flex-start}.goal strong{font-size:clamp(26px,5vw,40px);color:var(--violet);line-height:1.15}
+input:disabled{opacity:.35}input[aria-invalid=true]{border-color:#ff7a8a}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.card{background:#1b1b20e0}
+.marks{position:relative;height:24px}
+.marks::before{content:"";position:absolute;left:8px;right:8px;top:0;height:4px;background:repeating-linear-gradient(90deg,#77757f 0 1px,transparent 1px calc((100% - 1px)/24))}
+.marks button{position:absolute;top:5px;left:calc(8.5px + (100% - 17px)*var(--k));transform:translateX(-50%);background:none;padding:0 6px;font-size:12px;color:var(--muted)}
+.marks button:active{transform:translateX(-50%)}
+input:disabled+.marks{opacity:.35}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="sp" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1ed760"/><g stroke="#101214" fill="none" stroke-linecap="round"><path d="M6.7 11.6q10-3.1 18.6 1.5" stroke-width="2.85"/><path d="M7.9 16.4q8.6-2.5 16 1.7" stroke-width="2.35"/><path d="M8.8 21q7-2 13.4 1.5" stroke-width="2"/></g></symbol>
+<symbol id="ya" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#ffda00"/><path fill="#14110d" d="M18 1L18 11 25 5 21 13 30 10 23 16 31 19 21 18 26 26 18 21 16 31 14 21 7 28 11 19 1 21 10 16 1 12 12 13 7 4 15 11Z"/></symbol>
+</svg>
+<main>
+<header><div class="logo"><svg viewBox="0 0 40 40"><path d="M4 17v6m8-13v20M20 5v30m8-23v16m8-12v8" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round"/></svg>Пульс</div><div class="row"><select id="country" aria-label="Регион аудитории"><option>СНГ</option><option>Казахстан</option><option>Беларусь</option><option>Россия</option></select><select id="currency" aria-label="Валюта"><option value="RUB">₽ RUB</option><option value="USD">$ USD</option><option value="KZT">₸ KZT</option><option value="BYN">Br BYN</option></select></div></header>
+<div class="intro row"><div><h1>Доход <span>артиста</span></h1><p>Калькулятор роялти для Spotify и Яндекс Музыки</p></div><svg class="wave" id="wave" viewBox="0 0 330 80"></svg></div>
+<div class="grid">
+<section class="card controls">
+<div class="tabs"><button class="active" id="audience">По слушателям</button><button id="song">По прослушиваниям</button></div>
+<div class="row"><h2 id="heading">Слушатели за месяц</h2><button class="small" id="reset">↺ Сбросить</button></div>
+<div style="--c:var(--green)"><div class="row"><label class="platform" for="a"><svg><use href="#sp"/></svg>Spotify</label><input id="a" class="amount" inputmode="numeric" placeholder="0"></div><input type="range" min="0" max="24" step="any" id="ar" aria-label="Количество в Spotify"></div>
+<div style="--c:var(--yellow)"><div class="row"><label class="platform" for="b"><svg><use href="#ya"/></svg>Яндекс Музыка</label><input id="b" class="amount" inputmode="numeric" placeholder="0"></div><input type="range" min="0" max="24" step="any" id="br" aria-label="Количество в Яндекс Музыке"></div>
+<div id="repeats"><p style="margin:0 0 8px">Как часто тебя переслушивают? Раз на человека в месяц</p><div class="chips"><button data-n="1.5"><b>1,5</b><span>редко</span></button><button data-n="2"><b>2</b><span>обычно</span></button><button data-n="2.5"><b>2,5</b><span>часто</span></button></div></div>
+<div id="check" hidden><label class="platform"><input type="checkbox" id="eligible" checked>Трек монетизируется в Spotify</label><p id="tip">Необходимо от 1 000 прослушиваний за последние 12 месяцев и достаточное число уникальных слушателей.</p></div>
+<button class="settings" id="options"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 7h3m5 0h12M2 17h12m5 0h3"/><circle cx="7.5" cy="7" r="2.6"/><circle cx="16.5" cy="17" r="2.6"/></svg>Ставки и доля артиста<span id="cut">100 %</span> ›</button>
+</section>
+<section class="card summary"><div class="hero" aria-live="polite"><div class="disc"></div><div class="spark">✦</div><div class="period">Доход за месяц</div><div id="month">0 ₽</div><div id="range"></div><div class="quarter">За квартал <b id="quarter"></b> за год <b id="year"></b></div></div>
+<div class="detail"><div class="row"><h2>За месяц по площадкам</h2><span><button class="small" id="copy">Копировать</button> <button class="small" id="pic">Скачать картинку</button></span></div><div class="bar" id="bar"><i></i><i></i></div>
+<div class="row"><div class="platform"><svg><use href="#sp"/></svg>Spotify <small id="pa"></small></div><strong id="sa">0 ₽</strong></div>
+<div class="row"><div class="platform"><svg><use href="#ya"/></svg>Яндекс Музыка <small id="pb"></small></div><strong id="sb">0 ₽</strong></div><small id="detail"></small><small id="per"></small></div></section>
+</div>
+<section class="card goal"><h2><label for="goal">Хочу получать в месяц</label></h2><div class="row"><input id="goal" class="amount" value="100 000"><b id="gsign">₽</b></div><div><strong id="need"></strong><p id="needs"></p></div></section>
+<footer>Оценка до налогов · Квартал — три таких месяца <button id="explain">Как мы считаем? ↗</button></footer>
+</main>
+<dialog id="prefs"><form id="settings"><div class="row"><h2>Настройки расчёта</h2><button class="close" type="button">×</button></div>
+<p>Введи реальные ставки из отчёта своего дистрибьютора, если они тебе известны.</p>
+<label class="row">Spotify, $ за 1 000<input type="number" id="sr" min="0" step="any" required></label>
+<label class="row">Яндекс Музыка, ₽ за 1 000<input type="number" id="yr" min="0" step="any" required></label>
+<label class="row">Доля артиста, %<input type="number" id="share" min="0" max="100" step="any" required></label>
+<p>Например, если лейбл забирает 20 %, укажи 80 %. Если удержания уже включены в ставки, оставь 100 %.</p>
+<details><summary>Курсы валют</summary><label class="row">1 доллар в рублях<input id="usd" type="number" min=".0001" step="any" required></label><label class="row">100 тенге в рублях<input id="kzt" type="number" min=".0001" step="any" required></label><label class="row">1 белорусский рубль в ₽<input id="byn" type="number" min=".0001" step="any" required></label><p id="fxnote">Курсы на 01.09.2026.</p></details>
+<button type="submit" class="primary">Применить</button><button type="button" class="small" id="defaults" style="width:100%;margin-top:12px">Сбросить настройки</button></form></dialog>
+<dialog id="help"><div class="row"><h2>Как мы считаем</h2><button class="close">×</button></div>
+<p>Слушатели × прослушивания на человека. Вилка считается от 1,5 до 2,5: это <a href="https://orphiq.com/resources/save-rate-vs-streams" target="_blank" rel="noopener">ориентир Orphiq</a> для первых четырёх недель сингла в Spotify. Для Яндекс Музыки берём тот же.</p><p>Если знаешь прослушивания за месяц из кабинета артиста, открой «По прослушиваниям». Порог монетизации там проверяется так, как будто это один трек.</p>
+<p>Доход = прослушивания ÷ 1 000 × ставка × доля артиста. Квартал рассчитывается как три одинаковых месяца.</p>
+<h2>Spotify</h2><p>По статистике <a href="https://dynamoi.com/data/royalties/spotify" target="_blank" rel="noopener">Dynamoi</a> за сентябрь 2025 — август 2026 ставка для Казахстана и Беларуси составляла около 0,95 $ за тысячу. Для СНГ это ориентир, а не единый тариф.</p>
+<p>В России сервис приостановлен. В режиме аудитории учитывай только монетизируемые треки. Для отдельной песни отключи галочку, если она не соответствует <a href="https://support.spotify.com/uk/artists/article/track-monetization-eligibility/" target="_blank" rel="noopener">условиям Spotify</a>.</p>
+<h2>Яндекс Музыка</h2><p>43 ₽ за тысячу — середина диапазона 40–46 ₽ по данным каталога <a href="https://suaqo.com/blog/prodyusirovanie-artista" target="_blank" rel="noopener">SUAQO</a>. Это не фиксированный тариф для каждой страны.</p>
+<h2>Как получить более точный результат?</h2><p>Раздели начисления из отчёта дистрибьютора на количество оплаченных прослушиваний за тот же период и умножь на 1 000. Подставь полученные ставки для каждой площадки отдельно.</p>
+<p>Курсы валют: <a href="https://cbr.ru/currency_base/daily/?UniDbQuery.Posted=True&amp;UniDbQuery.To=01.09.2026" target="_blank" rel="noopener">Банк России</a>.</p><button class="primary" id="edit">Уточнить ставки</button></dialog>
+<dialog id="report"><div class="row"><h2>Твой расчёт</h2><button class="close">×</button></div><p id="copied"></p><div id="text" style="white-space:pre-line;user-select:all"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const base={sr:0.95,yr:43,share:100,usd:86.3793,kzt:18.5854,byn:28.2488};
+let config={...base},mode=0,n=2,manualFx=false,report='',last={};
+let data=[[50000,80000],[150000,240000]];
+try{const s=JSON.parse(localStorage.getItem('puls'));if(s){Object.assign(config,s.config);({data,mode,n,manualFx}=s);$('country').value=s.country;$('currency').value=s.currency;$('goal').value=s.goal;$('eligible').checked=s.eligible;}}catch{}
+let cur=$('currency').value;
+const save=()=>{try{localStorage.setItem('puls',JSON.stringify({config,data,mode,n,manualFx,country:$('country').value,currency:cur,goal:$('goal').value,eligible:$('eligible').checked}));}catch{}};
+const fmt=(v,d=0)=>v.toLocaleString('ru-RU',{maximumFractionDigits:d});
+const fxs=()=>({RUB:1,USD:config.usd,KZT:config.kzt/100,BYN:config.byn});
+function parse(t){
+ let s=t.toLowerCase().replace(/\s/g,'');if(!s)return 0;
+ if(/^\d{1,3}([.,]\d{3})+$/.test(s))s=s.replace(/[.,]/g,'');
+ const m=s.match(/^(\d+(?:[.,]\d+)?)(к|k|тыс|м|m|млн)?$/);if(!m)return null;
+ const v=Math.round(m[1].replace(',','.')*(m[2]?(['м','m','млн'].includes(m[2])?1e6:1e3):1));
+ return v<=1e12?v:null;
+}
+function env(){
+ const sign={RUB:'₽',USD:'$',KZT:'₸',BYN:'Br'}[cur],ru=$('country').value==='Россия';
+ const rate=[ru?0:config.sr*config.usd,config.yr].map(r=>r*config.share/100/1000/fxs()[cur]);
+ const cash=v=>(v>0&&v<.005?'< 0,01':fmt(v,v<1000?2:0))+' '+sign;
+ return{rate,cash,ru,sign};
+}
+function calc(per){
+ const{rate,ru}=env(),streams=data[mode].map(v=>Math.round(v*(mode?1:per)));
+ if(ru)streams[0]=0;
+ const off=!!mode&&!ru&&(!$('eligible').checked||streams[0]*12<1000);
+ const sums=[off?0:streams[0]*rate[0],streams[1]*rate[1]];
+ return{streams,sums,off,total:sums[0]+sums[1]};
+}
+function render(){
+ const{rate,cash,ru,sign}=env(),{streams,sums,off,total}=calc(n);
+ $('a').disabled=$('ar').disabled=ru;
+ $('cut').textContent=fmt(config.share,3)+' %';$('month').textContent=cash(total);
+ $('quarter').textContent=cash(total*3);$('year').textContent=cash(total*12);
+ $('range').textContent=mode?'По твоим прослушиваниям':'Вилка: от '+cash(calc(1.5).total)+' до '+cash(calc(2.5).total);
+ const out=$('month');out.style.fontSize='';
+ for(let z=parseFloat(getComputedStyle(out).fontSize);z>15&&out.scrollWidth>out.clientWidth;z--)out.style.fontSize=(z-1)+'px';
+ const pc=total?Math.round(sums[0]/total*100):0;
+ $('pa').textContent=total?pc+'%':'';$('pb').textContent=total?100-pc+'%':'';
+ $('bar').hidden=!total;
+ [0,1].forEach(i=>{$(i?'sb':'sa').textContent=cash(sums[i]);const b=$('bar').children[i];b.hidden=!sums[i];b.style.flexGrow=total?sums[i]/total:0;});
+ $('detail').textContent=ru?'В России Spotify не работает, считаем только Яндекс Музыку.':off?'Spotify не учтён: нет монетизации (нужно от 1 000 прослушиваний за год).':fmt(streams[0]+streams[1])+' прослушиваний за месяц';
+ const d=data[mode],all=d[0]+d[1],p=ru?0:all?d[0]/all:.5,one=n*(p*rate[0]+(1-p)*rate[1]);
+ $('per').textContent='Один слушатель ≈ '+fmt(n,1)+' прослушивания ≈ '+cash(one)+' в месяц';
+ const g=parse($('goal').value),need=g&&one?Math.ceil(g/one):0;
+ $('gsign').textContent=sign;
+ $('need').textContent=need?fmt(need)+' слушателей':'—';
+ $('needs').textContent=need?'в месяц на площадках вместе, это '+fmt(Math.ceil(need*n))+' прослушиваний. Сейчас закрыто '+fmt(total/g*100,1)+' % цели.':'Введи сумму, например 100к.';
+ last={month:cash(total),year:cash(total*12),sa:cash(sums[0]),sb:cash(sums[1])};
+ report=['Пульс · '+$('country').value,'Spotify: '+fmt(streams[0])+' просл. — '+last.sa,'Яндекс Музыка: '+fmt(streams[1])+' просл. — '+last.sb,'Доля артиста: '+config.share+' %','За месяц: '+last.month,'За год: '+last.year,'Прогноз до налогов.'].join('\n');
+}
+const update=()=>{render();save();};
+const S=[0,100,200,300,500,750,1000,1500,2000,3000,5000,7500,10000,15000,20000,30000,50000,75000,100000,150000,200000,300000,500000,750000,1000000];
+function pos(v){let i=0;while(i<23&&v>S[i+1])i++;return Math.min(24,i+(v-S[i])/(S[i+1]-S[i]));}
+function sync(i){const r=$(i?'br':'ar'),v=data[mode][i],q=pos(v);r.value=q;r.style.setProperty('--x',q/24*100+'%');r.setAttribute('aria-valuetext',fmt(v));}
+function show(){
+ [$('audience'),$('song')].forEach((b,i)=>{b.classList.toggle('active',i===mode);b.setAttribute('aria-pressed',i===mode);});
+ $('heading').textContent=mode?'Прослушивания за месяц':'Слушатели за месяц';
+ $('repeats').hidden=!!mode;$('check').hidden=!mode;
+ document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
+ ['a','b'].forEach((id,i)=>{$(id).value=fmt(data[mode][i]);sync(i);});update();
+}
+$('audience').onclick=()=>{mode=0;show();};$('song').onclick=()=>{mode=1;show();};
+document.querySelectorAll('[data-n]').forEach(b=>{b.onclick=()=>{n=+b.dataset.n;show();};});
+$('reset').onclick=()=>{data[mode]=[0,0];show();};
+['a','b'].forEach((id,i)=>{
+ const f=$(id),r=$(id+'r');
+ f.onfocus=()=>f.select();
+ f.oninput=()=>{const v=parse(f.value);f.setAttribute('aria-invalid',v===null);if(v===null)return;data[mode][i]=v;sync(i);update();};
+ f.onblur=()=>{f.setAttribute('aria-invalid',false);f.value=fmt(data[mode][i]);};
+ f.onkeydown=e=>{if(e.key==='Enter')f.blur();};
+ const pick=k=>{
+  if(r.disabled)return;const v=S[Math.max(0,Math.min(24,k))];
+  if(v!==data[mode][i])navigator.vibrate?.(5);
+  data[mode][i]=v;f.value=fmt(v);sync(i);update();
+ };
+ r.oninput=()=>pick(Math.round(r.value));
+ r.onkeydown=e=>{
+  const up=e.key==='ArrowRight'||e.key==='ArrowUp';if(!up&&e.key!=='ArrowLeft'&&e.key!=='ArrowDown')return;
+  e.preventDefault();const q=pos(data[mode][i]);pick(up?Math.floor(q)+1:Math.ceil(q)-1);
+ };
+ const m=document.createElement('div');m.className='marks';r.after(m);
+ [[0,'0'],[6,'1к'],[12,'10к'],[18,'100к'],[24,'1м']].forEach(([k,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.style.setProperty('--k',k/24);b.onclick=()=>pick(k);m.append(b);});
+});
+$('goal').oninput=update;$('eligible').onchange=update;$('country').onchange=update;
+$('currency').onchange=()=>{const v=$('currency').value,g=parse($('goal').value)||0;$('goal').value=fmt(Math.round(g*fxs()[cur]/fxs()[v]));cur=v;update();};
+const fill=o=>{for(const k in o)$(k).value=o[k];};
+$('options').onclick=()=>{fill(config);$('prefs').showModal();};
+$('settings').addEventListener('invalid',e=>{const d=e.target.closest('details');if(d)d.open=true;},true);
+$('settings').onsubmit=e=>{e.preventDefault();if(['usd','kzt','byn'].some(k=>Number($(k).value)!==config[k]))manualFx=true;for(const k in base)config[k]=Number($(k).value);$('prefs').close();update();};
+$('defaults').onclick=()=>{config={...base};manualFx=false;$('prefs').close();update();loadFx();};
+$('explain').onclick=()=>$('help').showModal();
+$('edit').onclick=()=>{$('help').close();$('options').click();};
+document.querySelectorAll('.close').forEach(b=>{b.onclick=()=>b.closest('dialog').close();});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('mousedown',e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close();}));
+$('copy').onclick=async()=>{$('text').textContent=report;try{await navigator.clipboard.writeText(report);$('copied').textContent='Расчёт скопирован.';}catch{$('copied').textContent='Выдели и скопируй текст ниже.';}$('report').showModal();};
+$('pic').onclick=()=>{
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,1080,1350);
+ g.addColorStop(0,'#e4cdff');g.addColorStop(1,'#8963e7');x.fillStyle=g;x.fillRect(0,0,1080,1350);x.fillStyle='#1c132d';
+ const line=(t,y,z,w=600)=>{x.font=w+' '+z+'px Inter,Arial,sans-serif';x.fillText(t,80,y,920);};
+ line('Пульс',150,64,800);line('Доход за месяц, прогноз',480,48);line(last.month,640,140,800);line('За год: '+last.year,750,48);line('Spotify: '+last.sa,1050,42);line('Яндекс Музыка: '+last.sb,1130,42);line('До налогов',1270,32,400);
+ const a=document.createElement('a');a.href=c.toDataURL();a.download='puls.png';a.click();
+};
+async function loadFx(){
+ if(manualFx)return;
+ try{const j=await(await fetch('https://www.cbr-xml-daily.ru/daily_json.js')).json(),q=k=>j.Valute[k].Value/j.Valute[k].Nominal,usd=q('USD'),kzt=q('KZT')*100,byn=q('BYN');
+ if(!(usd>0&&kzt>0&&byn>0)||manualFx)return;Object.assign(config,{usd,kzt,byn});$('fxnote').textContent='Курсы ЦБ на '+new Date(j.Date).toLocaleDateString('ru-RU')+', обновлены автоматически.';update();}catch{}
+}
+for(let i=0;i<55;i++){const h=2+Math.abs(Math.sin(.41*i)*Math.cos(.13*i)*Math.sin(i*Math.PI/54))*33;$('wave').insertAdjacentHTML('beforeend',`<path stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity="${.25+h/48}" d="M${3+i*6} ${40-h}v${2*h}"/>`);}
+window.addEventListener('resize',render);show();loadFx();
+</script>
+<canvas id="sky" aria-hidden="true"></canvas>
+<script>
+(()=>{
+const c=document.getElementById('sky'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let W,H,dots=[],px=-999,py=-999,last=0;
+function size(){
+ const d=Math.min(devicePixelRatio||1,2),fresh=W!==innerWidth;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+ if(fresh)dots=Array.from({length:Math.min(70,Math.max(30,W*H/16000|0))},()=>({x:rnd(0,W),y:rnd(0,H),r:rnd(.8,2.4),up:rnd(4,14),vx:0,vy:0,a:rnd(.1,.35),col:Math.random()<.7?'#fff':'#c3a6ff'}));
+}
+function frame(t){
+ const dt=Math.min((t-last)/1000||0,.05);last=t;x.clearRect(0,0,W,H);
+ for(const p of dots){
+  const dx=p.x-px,dy=p.y-py,q=Math.hypot(dx,dy)||1;
+  if(q<110){const f=(110-q)*6*dt;p.vx+=dx/q*f;p.vy+=dy/q*f;}
+  p.vx*=Math.exp(-1.6*dt);p.vy*=Math.exp(-1.6*dt);
+  p.x=(p.x+p.vx*dt+W)%W;p.y+=(p.vy-p.up)*dt;if(p.y<-5)p.y=H+5;else if(p.y>H+5)p.y=-5;
+  x.globalAlpha=p.a;x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
+ }
+}
+const at=e=>{px=e.clientX;py=e.clientY;},away=()=>{px=py=-999;};
+addEventListener('pointermove',at);addEventListener('pointerdown',at);
+addEventListener('touchmove',e=>at(e.touches[0]),{passive:true});
+addEventListener('touchend',away);addEventListener('pointerup',away);document.addEventListener('mouseleave',away);
+addEventListener('resize',()=>{size();if(still)frame(0);});
+size();
+if(still)frame(0);else requestAnimationFrame(function loop(t){frame(t);requestAnimationFrame(loop);});
+})();
+</script>
+</body>
+</html>
