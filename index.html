@@ -51,7 +51,7 @@ input[type=range]::-moz-range-thumb{background:var(--c);border:3px solid #1b1b20
 .disc{position:absolute;width:61%;aspect-ratio:1;top:50%;right:-29%;transform:translateY(-50%);border-radius:50%;border:3px solid #1e1b28;z-index:-1;background:repeating-radial-gradient(#0000 0 1px,#14131acc 1.5px 2px,#ffffff18 2.5px 3px),conic-gradient(from 25deg,#100f17,#686470,#14121a 18%,#050406,#282232 36%,#100f16,#67636f 58%,#17151f 67%,#050507 80%,#373041,#100f17);box-shadow:-13px 20px 35px #49306655,inset 0 0 0 7px #141318}
 .disc:before,.disc:after{content:"";position:absolute;inset:32%;border-radius:50%;background:repeating-conic-gradient(#d1baff 0 12deg,#a384fa 12deg 24deg);box-shadow:0 0 0 9px #111018}
 .disc:after{inset:48%;background:#15121c;box-shadow:0 0 0 5px #dbc6ff}
-.disc{animation:spin 4s linear infinite}
+.disc{animation:spin 7s linear infinite}
 @keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
 .spark{position:absolute;right:26%;top:8%;color:white;font-size:49px;line-height:1}
 .period{font-size:17px;font-weight:600}
@@ -82,7 +82,7 @@ a{color:var(--violet)}[hidden]{display:none!important}
 @media(max-width:560px){main{padding-top:16px}.logo{font-size:23px;gap:5px}.logo svg{width:30px}header{padding-bottom:16px}select{font-size:12px;padding:9px 6px}header .row{gap:5px}.intro p{font-size:14px}.controls{padding:18px;gap:19px}.card{border-radius:22px}.tabs button{font-size:13px}h2{font-size:16px}.platform{font-size:15px;gap:6px}.platform svg{width:24px;height:24px}.amount{font-size:17px;padding:9px 7px;width:43%}.settings,small,.small{font-size:13px}.step input{width:43px}.step button{padding:6px 10px}.hero{padding:20px;min-height:215px;border-radius:21px}.detail{padding:0 18px 22px;gap:15px}.detail .platform,.detail strong{font-size:14px}.quarter{font-size:14px}.quarter b{font-size:17px}.spark{font-size:34px}.summary,.grid{gap:16px}footer{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .chips{display:flex;gap:6px}.chips button{flex:1;flex-direction:column;gap:0;font-size:13px;padding:9px 4px}.chips b{font-size:18px}.chips [aria-pressed=true]{background:var(--violet);color:#1e1431}
-#range{font-size:14px;font-weight:600;width:69%;margin:-14px 0 20px}.goal{margin-top:22px;display:grid;gap:12px}.goal .row{justify-content:flex-start}.goal strong{font-size:clamp(26px,5vw,40px);color:var(--violet);line-height:1.15}
+.quarter div{width:100%}
 input:disabled{opacity:.35}input[aria-invalid=true]{border-color:#ff7a8a}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .card{background:#1b1b20e0}
@@ -111,12 +111,11 @@ input:disabled+.marks{opacity:.35}
 <div id="check" hidden><label class="platform"><input type="checkbox" id="eligible" checked>Трек монетизируется в Spotify</label><p id="tip">Необходимо от 1 000 прослушиваний за последние 12 месяцев и достаточное число уникальных слушателей.</p></div>
 <button class="settings" id="options"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 7h3m5 0h12M2 17h12m5 0h3"/><circle cx="7.5" cy="7" r="2.6"/><circle cx="16.5" cy="17" r="2.6"/></svg>Ставки и доля артиста<span id="cut">100 %</span> ›</button>
 </section>
-<section class="card summary"><div class="hero" aria-live="polite"><div class="disc"></div><div class="spark">✦</div><div class="period">Доход за месяц</div><div id="month">0 ₽</div><div id="range"></div><div class="quarter">За квартал <b id="quarter"></b> за год <b id="year"></b></div></div>
+<section class="card summary"><div class="hero" aria-live="polite"><div class="disc"></div><div class="spark">✦</div><div class="period">Доход за месяц</div><div id="month">0 ₽</div><div class="quarter"><div>За квартал <b id="quarter"></b></div><div>За год <b id="year"></b></div></div></div>
 <div class="detail"><div class="row"><h2>За месяц по площадкам</h2><span><button class="small" id="copy">Копировать</button> <button class="small" id="pic">Скачать картинку</button></span></div><div class="bar" id="bar"><i></i><i></i></div>
 <div class="row"><div class="platform"><svg><use href="#sp"/></svg>Spotify <small id="pa"></small></div><strong id="sa">0 ₽</strong></div>
 <div class="row"><div class="platform"><svg><use href="#ya"/></svg>Яндекс Музыка <small id="pb"></small></div><strong id="sb">0 ₽</strong></div><small id="detail"></small><small id="per"></small></div></section>
 </div>
-<section class="card goal"><h2><label for="goal">Хочу получать в месяц</label></h2><div class="row"><input id="goal" class="amount" value="100 000"><b id="gsign">₽</b></div><div><strong id="need"></strong><p id="needs"></p></div></section>
 <footer>Оценка до налогов · Квартал — три таких месяца <button id="explain">Как мы считаем? ↗</button></footer>
 </main>
 <dialog id="prefs"><form id="settings"><div class="row"><h2>Настройки расчёта</h2><button class="close" type="button">×</button></div>
@@ -128,7 +127,7 @@ input:disabled+.marks{opacity:.35}
 <details><summary>Курсы валют</summary><label class="row">1 доллар в рублях<input id="usd" type="number" min=".0001" step="any" required></label><label class="row">100 тенге в рублях<input id="kzt" type="number" min=".0001" step="any" required></label><label class="row">1 белорусский рубль в ₽<input id="byn" type="number" min=".0001" step="any" required></label><p id="fxnote">Курсы на 01.09.2026.</p></details>
 <button type="submit" class="primary">Применить</button><button type="button" class="small" id="defaults" style="width:100%;margin-top:12px">Сбросить настройки</button></form></dialog>
 <dialog id="help"><div class="row"><h2>Как мы считаем</h2><button class="close">×</button></div>
-<p>Слушатели × прослушивания на человека. Вилка считается от 1,5 до 2,5: это <a href="https://orphiq.com/resources/save-rate-vs-streams" target="_blank" rel="noopener">ориентир Orphiq</a> для первых четырёх недель сингла в Spotify. Для Яндекс Музыки берём тот же.</p><p>Если знаешь прослушивания за месяц из кабинета артиста, открой «По прослушиваниям». Порог монетизации там проверяется так, как будто это один трек.</p>
+<p>Слушатели × прослушивания на человека. Значения 1,5–2,5: это <a href="https://orphiq.com/resources/save-rate-vs-streams" target="_blank" rel="noopener">ориентир Orphiq</a> для первых четырёх недель сингла в Spotify. Для Яндекс Музыки берём тот же.</p><p>Если знаешь прослушивания за месяц из кабинета артиста, открой «По прослушиваниям». Порог монетизации там проверяется так, как будто это один трек.</p>
 <p>Доход = прослушивания ÷ 1 000 × ставка × доля артиста. Квартал рассчитывается как три одинаковых месяца.</p>
 <h2>Spotify</h2><p>По статистике <a href="https://dynamoi.com/data/royalties/spotify" target="_blank" rel="noopener">Dynamoi</a> за сентябрь 2025 — август 2026 ставка для Казахстана и Беларуси составляла около 0,95 $ за тысячу. Для СНГ это ориентир, а не единый тариф.</p>
 <p>В России сервис приостановлен. В режиме аудитории учитывай только монетизируемые треки. Для отдельной песни отключи галочку, если она не соответствует <a href="https://support.spotify.com/uk/artists/article/track-monetization-eligibility/" target="_blank" rel="noopener">условиям Spotify</a>.</p>
@@ -142,9 +141,9 @@ const $=id=>document.getElementById(id);
 const base={sr:0.95,yr:43,share:100,usd:86.3793,kzt:18.5854,byn:28.2488};
 let config={...base},mode=0,n=2,manualFx=false,report='',last={};
 let data=[[50000,80000],[150000,240000]];
-try{const s=JSON.parse(localStorage.getItem('puls'));if(s){Object.assign(config,s.config);({data,mode,n,manualFx}=s);$('country').value=s.country;$('currency').value=s.currency;$('goal').value=s.goal;$('eligible').checked=s.eligible;}}catch{}
+try{const s=JSON.parse(localStorage.getItem('puls'));if(s){Object.assign(config,s.config);({data,mode,n,manualFx}=s);$('country').value=s.country;$('currency').value=s.currency;$('eligible').checked=s.eligible;}}catch{}
 let cur=$('currency').value;
-const save=()=>{try{localStorage.setItem('puls',JSON.stringify({config,data,mode,n,manualFx,country:$('country').value,currency:cur,goal:$('goal').value,eligible:$('eligible').checked}));}catch{}};
+const save=()=>{try{localStorage.setItem('puls',JSON.stringify({config,data,mode,n,manualFx,country:$('country').value,currency:cur,eligible:$('eligible').checked}));}catch{}};
 const fmt=(v,d=0)=>v.toLocaleString('ru-RU',{maximumFractionDigits:d});
 const fxs=()=>({RUB:1,USD:config.usd,KZT:config.kzt/100,BYN:config.byn});
 function parse(t){
@@ -168,11 +167,10 @@ function calc(per){
  return{streams,sums,off,total:sums[0]+sums[1]};
 }
 function render(){
- const{rate,cash,ru,sign}=env(),{streams,sums,off,total}=calc(n);
+ const{rate,cash,ru}=env(),{streams,sums,off,total}=calc(n);
  $('a').disabled=$('ar').disabled=ru;
  $('cut').textContent=fmt(config.share,3)+' %';$('month').textContent=cash(total);
  $('quarter').textContent=cash(total*3);$('year').textContent=cash(total*12);
- $('range').textContent=mode?'По твоим прослушиваниям':'Вилка: от '+cash(calc(1.5).total)+' до '+cash(calc(2.5).total);
  const out=$('month');out.style.fontSize='';
  for(let z=parseFloat(getComputedStyle(out).fontSize);z>15&&out.scrollWidth>out.clientWidth;z--)out.style.fontSize=(z-1)+'px';
  const pc=total?Math.round(sums[0]/total*100):0;
@@ -182,10 +180,6 @@ function render(){
  $('detail').textContent=ru?'В России Spotify не работает, считаем только Яндекс Музыку.':off?'Spotify не учтён: нет монетизации (нужно от 1 000 прослушиваний за год).':fmt(streams[0]+streams[1])+' прослушиваний за месяц';
  const d=data[mode],all=d[0]+d[1],p=ru?0:all?d[0]/all:.5,one=n*(p*rate[0]+(1-p)*rate[1]);
  $('per').textContent='Один слушатель ≈ '+fmt(n,1)+' прослушивания ≈ '+cash(one)+' в месяц';
- const g=parse($('goal').value),need=g&&one?Math.ceil(g/one):0;
- $('gsign').textContent=sign;
- $('need').textContent=need?fmt(need)+' слушателей':'—';
- $('needs').textContent=need?'в месяц на площадках вместе, это '+fmt(Math.ceil(need*n))+' прослушиваний. Сейчас закрыто '+fmt(total/g*100,1)+' % цели.':'Введи сумму, например 100к.';
  last={month:cash(total),year:cash(total*12),sa:cash(sums[0]),sb:cash(sums[1])};
  report=['Пульс · '+$('country').value,'Spotify: '+fmt(streams[0])+' просл. — '+last.sa,'Яндекс Музыка: '+fmt(streams[1])+' просл. — '+last.sb,'Доля артиста: '+config.share+' %','За месяц: '+last.month,'За год: '+last.year,'Прогноз до налогов.'].join('\n');
 }
@@ -222,8 +216,8 @@ $('reset').onclick=()=>{data[mode]=[0,0];show();};
  const m=document.createElement('div');m.className='marks';r.after(m);
  [[0,'0'],[6,'1к'],[12,'10к'],[18,'100к'],[24,'1м']].forEach(([k,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.style.setProperty('--k',k/24);b.onclick=()=>pick(k);m.append(b);});
 });
-$('goal').oninput=update;$('eligible').onchange=update;$('country').onchange=update;
-$('currency').onchange=()=>{const v=$('currency').value,g=parse($('goal').value)||0;$('goal').value=fmt(Math.round(g*fxs()[cur]/fxs()[v]));cur=v;update();};
+$('eligible').onchange=update;$('country').onchange=update;
+$('currency').onchange=()=>{cur=$('currency').value;update();};
 const fill=o=>{for(const k in o)$(k).value=o[k];};
 $('options').onclick=()=>{fill(config);$('prefs').showModal();};
 $('settings').addEventListener('invalid',e=>{const d=e.target.closest('details');if(d)d.open=true;},true);
